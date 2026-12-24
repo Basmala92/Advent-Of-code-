@@ -23,9 +23,23 @@ void Part1() {
 
 }
 
-// void Part2() {
-//
-// }
+void Part2() {
+    string s;
+    map<int,int>mp;
+    while (getline(cin, s) && s != "*")
+    {
+        int n=stoll(s);
+        mp[n]++;
+    }
+    vector<pair<int,int>>v;
+    for (auto i : mp)
+    {
+        v.push_back({i.second,i.first});
+    }
+    sort(all(v));
+    cout<<v[0].second*v[1].second*v[2].second<<"\n";
+
+}
 
 
 int32_t main() {
@@ -39,7 +53,7 @@ int32_t main() {
     int tests = 1;
     //  cin >> tests;
     while (tests--) {
-        Part1();
+        //Part1();
         //Part2();
     }
 }
